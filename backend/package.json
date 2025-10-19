@@ -1,9 +1,9 @@
 {
-  "name": "backend",
+  "name": "eduflow-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "EduFlow Backend API - Modern Learning Management System",
   "license": "ISC",
-  "author": "",
+  "author": "Your Name",
   "type": "module",
   "main": "index.js",
   "scripts": {

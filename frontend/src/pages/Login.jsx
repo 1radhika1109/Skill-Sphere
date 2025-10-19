@@ -38,23 +38,45 @@ function Login() {
     }
      const googleLogin = async () => {
             try {
+                console.log("Starting Google login...")
+                console.log("Firebase config:", import.meta.env.VITE_FIREBASE_APIKEY ? "API key found" : "API key missing")
+                console.log("Server URL:", serverUrl)
+                
                 const response = await signInWithPopup(auth,provider)
+                console.log("Google login successful:", response.user.email)
                 
                 let user = response.user
                 let name = user.displayName;
                 let email=user.email
                 let role=""
                 
-                
+                console.log("Sending user data to backend:", {name, email, role})
                 const result = await axios.post(serverUrl + "/api/auth/googlesignup" , {name , email , role}
                     , {withCredentials:true}
                 )
+                console.log("Backend response:", result.data)
                 dispatch(setUserData(result.data))
                 navigate("/")
                 toast.success("Login Successfully")
             } catch (error) {
-                console.log(error)
-                toast.error(error.response.data.message)
+                console.error("Google login error:", error)
+                console.error("Error details:", {
+                    code: error.code,
+                    message: error.message,
+                    response: error.response?.data
+                })
+                
+                if (error.code === 'auth/popup-closed-by-user') {
+                    toast.error("Login cancelled by user")
+                } else if (error.code === 'auth/popup-blocked') {
+                    toast.error("Popup blocked by browser. Please allow popups for this site.")
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    toast.error("Domain not authorized for Google login. Please contact support.")
+                } else if (error.response?.data?.message) {
+                    toast.error(error.response.data.message)
+                } else {
+                    toast.error("Google login failed. Please try again.")
+                }
             }
             
         }
@@ -94,7 +116,7 @@ function Login() {
     
                 </div>
                 <div className='w-[50%] h-[100%] rounded-r-2xl bg-[black] md:flex items-center justify-center flex-col hidden'><img src={logo} className='w-30 shadow-2xl' alt="" />
-                <span className='text-[white] text-2xl'>VIRTUAL COURSES</span>
+                <span className='text-[white] text-2xl'>Skill Sphere</span>
                 </div>
             </form>
           

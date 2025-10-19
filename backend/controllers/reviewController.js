@@ -6,11 +6,9 @@ export const addReview = async (req, res) => {
     
     const { rating, comment ,courseId} = req.body;
     const userId = req.userId; 
-    // Check if course exists
     const course = await Course.findById(courseId);
     if (!course) return res.status(404).json({ message: "Course not found" });
 
-    // Optional: prevent duplicate review by same user
     const alreadyReviewed = await Review.findOne({ course: courseId, user: userId });
     if (alreadyReviewed) return res.status(400).json({ message: "You have already reviewed this course" });
 
@@ -47,8 +45,8 @@ export const getCourseReviews = async (req, res) => {
 export const getAllReviews = async (req, res) => {
   try {
     const reviews = await Review.find({})
-      .populate("user", "name photoUrl role") // Populate user name & photo
-      .sort({ reviewedAt: -1 }); // Optional: latest first
+      .populate("user", "name photoUrl role") 
+      .sort({ reviewedAt: -1 }); 
 
     return res.status(200).json(
       reviews

@@ -1,7 +1,7 @@
 import {getAuth, GoogleAuthProvider} from "firebase/auth"
 import { initializeApp } from "firebase/app";
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_APIKEY ,
+  apiKey: import.meta.env.VITE_FIREBASE_APIKEY || "AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   authDomain: "loginlms-a7ea1.firebaseapp.com",
   projectId: "loginlms-a7ea1",
   storageBucket: "loginlms-a7ea1.firebasestorage.app",

@@ -16,7 +16,7 @@ export const createOrder = async (req, res) => {
     if (!course) return res.status(404).json({ message: "Course not found" });
 
     const options = {
-      amount: course.price * 100, // in paisa
+      amount: course.price * 100, 
       currency: 'INR',
       receipt: `${courseId}.toString()`,
     };

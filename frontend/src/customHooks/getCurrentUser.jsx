@@ -13,8 +13,14 @@ const getCurrentUser = ()=>{
                 dispatch(setUserData(result.data))
 
             } catch (error) {
-                console.log(error)
-                dispatch(setUserData(null))
+                // Silently handle the case when user doesn't have a token
+                // This is expected behavior for non-authenticated users
+                if (error.response?.status === 401) {
+                    dispatch(setUserData(null))
+                } else {
+                    console.log("Authentication error:", error)
+                    dispatch(setUserData(null))
+                }
             }
         }
         fetchUser()

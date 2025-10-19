@@ -34,8 +34,8 @@ export const signUp=async (req,res)=>{
         let token = await genToken(user._id)
         res.cookie("token",token,{
             httpOnly:true,
-            secure:false,
-            sameSite: "Strict",
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? "None" : "Strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
         return res.status(201).json(user)
@@ -60,8 +60,8 @@ export const login=async(req,res)=>{
         let token =await genToken(user._id)
         res.cookie("token",token,{
             httpOnly:true,
-            secure:false,
-            sameSite: "Strict",
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? "None" : "Strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
         return res.status(200).json(user)
@@ -87,26 +87,40 @@ export const logOut = async(req,res)=>{
 
 export const googleSignup = async (req,res) => {
     try {
+        console.log("Google signup request received:", req.body)
         const {name , email , role} = req.body
+        
+        if (!email) {
+            return res.status(400).json({message: "Email is required for Google signup"})
+        }
+        
         let user= await User.findOne({email})
         if(!user){
+            console.log("Creating new user for email:", email)
             user = await User.create({
             name , email ,role
         })
+        } else {
+            console.log("Existing user found:", user.email)
         }
+        
         let token =await genToken(user._id)
+        console.log("Token generated for user:", user._id)
+        
         res.cookie("token",token,{
             httpOnly:true,
-            secure:false,
-            sameSite: "Strict",
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === 'production' ? "None" : "Strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
+        
+        console.log("Google signup successful for:", email)
         return res.status(200).json(user)
 
 
     } catch (error) {
-        console.log(error)
-         return res.status(500).json({message:`googleSignup  ${error}`})
+        console.error("Google signup error:", error)
+         return res.status(500).json({message:`Google signup failed: ${error.message}`})
     }
     
 }

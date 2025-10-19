@@ -139,10 +139,10 @@ const handleEnroll = async (courseId, userId) => {
     console.log(orderData)
 
     const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID, // from .env
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID, 
       amount: orderData.data.amount,
       currency: "INR",
-      name: "Virtual Courses",
+      name: "Skill Sphere",
       description: "Course Enrollment Payment",
       order_id: orderData.data.id,
       handler: async function (response) {
